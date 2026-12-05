@@ -14,12 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unpack zip into the repo root
+      - name: Unpack zip into public/
         run: |
+          rm -rf public
+          mkdir public
           unzip -q radio-globe.zip -d /tmp/unpacked
-          rsync -a --delete \
-            --exclude='.git/' --exclude='.github/' --exclude='radio-globe.zip' \
-            /tmp/unpacked/radio-globe/ ./
+          cp -a /tmp/unpacked/radio-globe/. public/
 
       - name: Commit unpacked files
         run: |
